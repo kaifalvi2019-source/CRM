@@ -402,7 +402,7 @@
         </section>
     </main>
 
-    <!-- BOTTOM NAVIGATION BAR (4 ICON-ONLY BUTTONS) -->
+    <!-- BOTTOM NAVIGATION BAR (4 ICON-ONLY BUTTONS: HOME, MEMBERS, BANK/TREASURY, ROBOT ALGO) -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-midnight/95 backdrop-blur-xl border-t border-goldAccent/30 px-3 py-2.5" style="padding-bottom: max(0.65rem, env(safe-area-inset-bottom));">
         <div class="max-w-3xl mx-auto grid grid-cols-4 gap-2 text-center">
             <button type="button" id="nav-home" onclick="switchTab('home')" class="flex items-center justify-center py-2 rounded-xl text-goldAccent cursor-pointer" aria-label="Home" title="Home">
@@ -412,10 +412,10 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             </button>
             <button type="button" id="nav-settlement" onclick="switchTab('settlement')" class="flex items-center justify-center py-2 rounded-xl text-softGrey cursor-pointer" aria-label="Settlement" title="Settlement">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10l9-6 9 6M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/></svg>
             </button>
-            <button type="button" id="nav-algo" onclick="switchTab('algo')" class="flex items-center justify-center py-2 rounded-xl text-softGrey cursor-pointer" aria-label="Algo" title="Algo">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <button type="button" id="nav-algo" onclick="switchTab('algo')" class="flex items-center justify-center py-2 rounded-xl text-softGrey cursor-pointer" aria-label="Algo Bot" title="Algo Bot">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v3m-5 4h10a2 2 0 012 2v5a2 2 0 01-2 2H7a2 2 0 01-2-2v-5a2 2 0 012-2zm2.5 4.5h.01M14.5 14.5h.01M9.5 17.5h5M3 13h2m14 0h2"/></svg>
             </button>
         </div>
     </nav>

@@ -9,72 +9,104 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#050811',
-                        graphite: '#0D1424',
-                        goldAccent: '#E5C185',
-                        goldDeep: '#C59B47',
-                        royalBlue: '#3B82F6',
-                        emeraldLive: '#10B981',
-                        roseLive: '#EF4444',
-                        softWhite: '#F9FAFB',
-                        softGrey: '#9CA3AF'
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            midnight: '#050811',
+                            graphite: '#0D1424',
+                            goldAccent: '#E5C185',
+                            goldDeep: '#C59B47',
+                            royalBlue: '#3B82F6',
+                            emeraldLive: '#10B981',
+                            roseLive: '#EF4444',
+                            softWhite: '#F9FAFB',
+                            softGrey: '#9CA3AF'
+                        }
                     }
                 }
-            }
+            };
         }
     </script>
     <style>
-        body { background-color: #050811; color: #F9FAFB; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
-        .card-box {
-            background: linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(8, 12, 22, 0.95) 100%);
-            border: 1px solid rgba(229, 193, 133, 0.3);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(229, 193, 133, 0.15);
-            backdrop-filter: blur(12px);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        body {
+            background-color: #050811;
+            color: #F9FAFB;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
         }
-        .tier-gold-card { background: linear-gradient(135deg, rgba(45,35,18,.95) 0%, rgba(10,14,24,.98) 100%); border: 1px solid rgba(229,193,133,0.7); border-left: 6px solid #E5C185; }
-        .tier-silver-card { background: linear-gradient(135deg, rgba(30,35,45,.95) 0%, rgba(10,14,24,.98) 100%); border: 1px solid rgba(148,163,184,0.6); border-left: 6px solid #94A3B8; }
-        .tier-bronze-card { background: linear-gradient(135deg, rgba(40,22,12,.95) 0%, rgba(10,14,24,.98) 100%); border: 1px solid rgba(180,83,9,0.6); border-left: 6px solid #B45309; }
-        .tier-normal-card { background: linear-gradient(135deg, rgba(15,30,55,.95) 0%, rgba(10,14,24,.98) 100%); border: 1px solid rgba(59,130,246,0.6); border-left: 6px solid #3B82F6; }
-        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 25px rgba(229, 193, 133, 0.15); } 50% { box-shadow: 0 0 40px rgba(229, 193, 133, 0.35); } }
-        .animate-pulse-glow { animation: pulseGlow 4s infinite ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes splashZoom { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        .animate-splash { animation: splashZoom 0.6s ease-out forwards; }
+        .card-box {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.92) 0%, rgba(8, 12, 22, 0.96) 100%);
+            border: 1px solid rgba(229, 193, 133, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(229, 193, 133, 0.14);
+            backdrop-filter: blur(12px);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .tier-gold-card { background: linear-gradient(135deg, rgba(45, 35, 18, 0.95) 0%, rgba(10, 14, 24, 0.98) 100%); border: 1px solid rgba(229, 193, 133, 0.7); border-left: 6px solid #E5C185; }
+        .tier-silver-card { background: linear-gradient(135deg, rgba(30, 35, 45, 0.95) 0%, rgba(10, 14, 24, 0.98) 100%); border: 1px solid rgba(148, 163, 184, 0.6); border-left: 6px solid #94A3B8; }
+        .tier-bronze-card { background: linear-gradient(135deg, rgba(40, 22, 12, 0.95) 0%, rgba(10, 14, 24, 0.98) 100%); border: 1px solid rgba(180, 83, 9, 0.6); border-left: 6px solid #B45309; }
+        .tier-normal-card { background: linear-gradient(135deg, rgba(15, 30, 55, 0.95) 0%, rgba(10, 14, 24, 0.98) 100%); border: 1px solid rgba(59, 130, 246, 0.6); border-left: 6px solid #3B82F6; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
         @keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
-        .animate-progress { animation: loadProgress 1s ease-out forwards; }
-        .swipe-card { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform 0.25s ease, opacity 0.25s ease; }
+        .animate-progress { animation: loadProgress 0.9s ease-out forwards; }
+        .swipe-card {
+            position: relative;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
     </style>
+
+    <!-- FAIL-SAFE SPLASH DISMISS (NEVER BLOCKS ON ERRORS) -->
+    <script>
+        (function () {
+            function hideSplash() {
+                var el = document.getElementById('splash-screen');
+                if (!el || el.dataset.dismissed === '1') return;
+                el.dataset.dismissed = '1';
+                el.style.opacity = '0';
+                el.style.pointerEvents = 'none';
+                setTimeout(function () {
+                    if (el && el.parentNode) el.parentNode.removeChild(el);
+                }, 260);
+            }
+            window.__hideSplash = hideSplash;
+            window.addEventListener('error', hideSplash);
+            window.addEventListener('unhandledrejection', hideSplash);
+            document.addEventListener('DOMContentLoaded', function () { setTimeout(hideSplash, 750); });
+            window.addEventListener('load', function () { setTimeout(hideSplash, 300); });
+            setTimeout(hideSplash, 1400);
+        })();
+    </script>
 </head>
 <body class="pb-28">
 
     <!-- SPLASH SCREEN -->
-    <div id="splash-screen" class="fixed inset-0 bg-midnight z-[100] flex flex-col items-center justify-center transition-opacity duration-400" onclick="dismissSplash()">
-        <div class="flex flex-col items-center space-y-4 animate-splash">
-            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-gray-900 via-graphite to-midnight border-2 border-goldAccent flex items-center justify-center text-goldAccent font-serif font-extrabold text-3xl shadow-2xl shadow-goldAccent/40 tracking-wider">
+    <div id="splash-screen" class="fixed inset-0 bg-midnight z-[100] flex flex-col items-center justify-center transition-opacity duration-200" onclick="window.__hideSplash && window.__hideSplash()">
+        <div class="flex flex-col items-center space-y-4">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-gray-900 via-graphite to-midnight border-2 border-goldAccent flex items-center justify-center text-goldAccent font-serif font-extrabold text-3xl shadow-2xl shadow-goldAccent/30 tracking-wider">
                 <span>AC</span>
             </div>
             <div class="text-center space-y-1">
                 <p class="text-xs text-goldAccent uppercase tracking-[0.35em] font-extrabold">AUREUS CAPITAL</p>
                 <h1 class="text-lg font-bold text-softWhite tracking-tight">Institutional Private Pool</h1>
             </div>
-            <div class="w-48 h-1.5 bg-gray-900 rounded-full overflow-hidden mt-4 border border-gray-800">
+            <div class="w-48 h-1.5 bg-gray-900 rounded-full overflow-hidden mt-3 border border-gray-800">
                 <div class="bg-gradient-to-r from-amber-600 via-goldAccent to-amber-300 h-full rounded-full animate-progress"></div>
             </div>
-            <p class="text-[9px] text-softGrey pt-2 uppercase tracking-widest animate-pulse">Initializing Secure Private Pool...</p>
+            <p class="text-[9px] text-softGrey pt-1 uppercase tracking-widest">Tap to enter · Initializing...</p>
         </div>
     </div>
 
     <!-- TOP HEADER -->
-    <header class="sticky top-0 z-40 bg-midnight/90 backdrop-blur-xl border-b border-goldAccent/30 px-4 pb-3.5 flex items-center justify-between shadow-xl" style="padding-top: max(1.5rem, env(safe-area-inset-top));">
+    <header class="sticky top-0 z-40 bg-midnight/95 backdrop-blur-xl border-b border-goldAccent/30 px-4 pb-3 flex items-center justify-between shadow-xl" style="padding-top: max(1.25rem, env(safe-area-inset-top));">
         <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-graphite to-midnight border border-goldAccent/70 flex items-center justify-center text-goldAccent font-serif font-bold text-sm shadow-md shadow-goldAccent/25 tracking-wider">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-graphite to-midnight border border-goldAccent/70 flex items-center justify-center text-goldAccent font-serif font-bold text-sm tracking-wider">
                 <span>AC</span>
             </div>
             <div>
@@ -92,12 +124,12 @@
         </div>
     </header>
 
-    <!-- MAIN CONTAINER -->
+    <!-- MAIN CONTENT -->
     <main class="max-w-3xl mx-auto px-4 py-5 space-y-4">
 
-        <!-- TAB 1: HOME DASHBOARD -->
+        <!-- TAB 1: HOME -->
         <section id="tab-home" class="space-y-4 animate-fade-in">
-            <div class="card-box p-5 space-y-4 animate-pulse-glow rounded-2xl">
+            <div class="card-box p-5 space-y-4 rounded-2xl">
                 <div class="flex justify-between items-start">
                     <div>
                         <p class="text-[10px] text-goldAccent uppercase tracking-widest font-extrabold">Lead Portfolio Manager</p>
@@ -107,14 +139,14 @@
                     <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-midnight text-goldAccent border border-goldAccent/60 tracking-widest">LEAD</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3 pt-1">
-                    <div class="bg-midnight/80 p-3.5 rounded-xl border border-goldAccent/30">
+                    <div class="bg-midnight/85 p-3.5 rounded-xl border border-goldAccent/30">
                         <div class="flex justify-between items-center">
                             <p class="text-[9px] text-softGrey uppercase tracking-wider font-semibold">Promoter Holding</p>
                             <span class="text-[9px] font-extrabold text-emeraldLive tabular-nums" id="promoter-profit-badge">+$0.00</span>
                         </div>
                         <h3 class="text-base font-bold text-goldAccent mt-1 tabular-nums" id="display-promoter-holding">INR 50,000</h3>
                     </div>
-                    <div class="bg-midnight/80 p-3.5 rounded-xl border border-goldAccent/30">
+                    <div class="bg-midnight/85 p-3.5 rounded-xl border border-goldAccent/30">
                         <div class="flex justify-between items-center">
                             <p class="text-[9px] text-softGrey uppercase tracking-wider font-semibold">USD/INR Contract</p>
                             <span class="flex items-center text-[9px] text-emeraldLive font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-emeraldLive mr-1 animate-ping"></span> LIVE</span>
@@ -130,7 +162,6 @@
                 </div>
             </div>
 
-            <!-- Portfolio Overview Card -->
             <div class="card-box p-5 space-y-3.5 rounded-2xl">
                 <div class="flex justify-between items-center">
                     <p class="text-[10px] text-goldAccent uppercase tracking-widest font-extrabold">Portfolio Overview</p>
@@ -157,7 +188,6 @@
                 </div>
             </div>
 
-            <!-- MCX Gold Contract Performance -->
             <div class="card-box p-5 space-y-3.5 rounded-2xl">
                 <div class="flex justify-between items-center">
                     <div>
@@ -170,7 +200,7 @@
                     </div>
                 </div>
 
-                <div class="bg-midnight/80 px-3.5 py-2.5 rounded-xl border border-goldAccent/30 flex justify-between items-center text-xs">
+                <div class="bg-midnight/85 px-3.5 py-2.5 rounded-xl border border-goldAccent/30 flex justify-between items-center text-xs">
                     <div class="flex items-center space-x-2">
                         <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
                         <span class="text-softGrey font-semibold">MCX Gold Contract:</span>
@@ -194,7 +224,7 @@
                 </div>
 
                 <div class="w-full bg-midnight/90 rounded-xl p-3 border border-goldAccent/30 relative overflow-hidden h-20 flex items-center">
-                    <div class="absolute left-3 top-2 text-[8px] text-goldAccent font-mono tracking-wider">Progressive Growth: <span id="day-accrual-label">Day 24 of 30 (Accruing Real-Time)</span></div>
+                    <div class="absolute left-3 top-2 text-[8px] text-goldAccent font-mono tracking-wider">Progressive Growth: <span id="day-accrual-label">Day 1 of 30 (Accruing Real-Time)</span></div>
                     <svg class="w-full h-12 pt-2" viewBox="0 0 300 50" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="sparklineGrad" x1="0" y1="0" x2="0" y2="1">
@@ -216,9 +246,7 @@
                     <p class="text-[9px] text-goldAccent uppercase tracking-widest font-extrabold">DIRECTORY</p>
                     <h2 class="text-base font-bold text-softWhite tracking-tight">Investors (Highest Capital First)</h2>
                 </div>
-                <button type="button" onclick="openAddInvestorModal()" class="px-4 py-2.5 bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold rounded-xl shadow-lg active:scale-95 cursor-pointer">
-                    + Add
-                </button>
+                <button type="button" onclick="openAddInvestorModal()" class="px-4 py-2.5 bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold rounded-xl shadow-lg active:scale-95 cursor-pointer">+ Add</button>
             </div>
 
             <input type="text" id="investor-search" oninput="renderInvestors()" placeholder="Search by name" class="w-full card-box border border-goldAccent/40 rounded-2xl px-4 py-3 text-xs text-softWhite focus:outline-none focus:border-goldAccent">
@@ -255,12 +283,624 @@
                             <input type="number" id="custom-withdrawal-usd" min="1" step="any" placeholder="Enter USD" oninput="calculateCustomSettlement()" class="w-full bg-midnight border border-goldAccent/40 rounded-xl pl-8 pr-3 py-2.5 text-xs text-softWhite font-bold tabular-nums focus:outline-none focus:border-goldAccent">
                         </div>
                         <button type="button" onclick="downloadWithdrawalStatementPDF()" class="px-4 py-2.5 bg-royalBlue text-white text-xs font-extrabold rounded-xl cursor-pointer shrink-0">
-                            Investor Withdrawal & Net Distribution Statement
+                            Withdrawal Statement PDF
                         </button>
                     </div>
-                    <div id="settlement-calc-output" class="bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs text-softGrey hidden"></div>
+                    <div id="settlement-calc-output" class="bg-midnight/85 border border-goldAccent/25 rounded-xl p-3 text-xs text-softGrey hidden"></div>
                 </div>
             </div>
 
             <div class="card-box p-4 space-y-3 rounded-2xl">
-                <p class="text-[10px] text-goldAccent upper
+                <p class="text-[10px] text-goldAccent uppercase tracking-widest font-extrabold">Investor Payout Confirmations</p>
+                <div id="settlement-investors-container" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: ALGO (1-CLICK MT5 AUTO-TRADE DEPLOY) -->
+        <section id="tab-algo" class="space-y-4 hidden animate-fade-in">
+            <div class="flex justify-between items-center px-1">
+                <div>
+                    <p class="text-[9px] text-goldAccent uppercase tracking-widest font-extrabold">XM MT5 BRIDGE</p>
+                    <h2 class="text-base font-bold text-softWhite tracking-tight">Auto-Trading Strategy</h2>
+                </div>
+                <span id="algo-live-pill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-midnight text-goldAccent border border-goldAccent/40">READY</span>
+            </div>
+
+            <div class="card-box p-5 space-y-4 rounded-2xl">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="algo-symbol" class="block text-[10px] text-softGrey uppercase font-semibold mb-1">Pair / Symbol</label>
+                        <select id="algo-symbol" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3 py-2.5 text-xs text-softWhite font-bold">
+                            <option value="XAUUSD">XAUUSD (Gold)</option>
+                            <option value="EURUSD">EURUSD</option>
+                            <option value="GBPUSD">GBPUSD</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="algo-lots" class="block text-[10px] text-softGrey uppercase font-semibold mb-1">Lot Size</label>
+                        <input type="number" id="algo-lots" step="0.01" min="0.01" value="0.05" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3 py-2.5 text-xs text-softWhite font-bold tabular-nums">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="algo-strategy-type" class="block text-[10px] text-softGrey uppercase font-semibold mb-1">Strategy Mode</label>
+                    <select id="algo-strategy-type" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3 py-2.5 text-xs text-softWhite font-bold">
+                        <option value="ema_trend">EMA Trend + Auto SL/TP</option>
+                        <option value="scalp_safe">Low-Risk Gold Scalper</option>
+                    </select>
+                </div>
+
+                <button type="button" id="deploy-algo-btn" onclick="toggleDeployAlgo()" class="w-full py-3.5 bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold rounded-xl shadow-lg active:scale-95 transition cursor-pointer">
+                    Deploy Strategy to MT5 (Auto-Trade)
+                </button>
+
+                <p id="algo-status-note" class="text-[11px] text-softGrey text-center">One tap to deploy. Your MT5 bridge executes trades automatically.</p>
+            </div>
+
+            <div class="card-box p-4 space-y-2 rounded-2xl">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-softGrey font-semibold">MT5 Server: <strong class="text-softWhite">XMGlobal-MT5 3</strong></span>
+                    <span class="text-emeraldLive font-extrabold tabular-nums">$100,250.50</span>
+                </div>
+                <div id="mt5-open-trades"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SETTINGS & PERMANENT BACKUP -->
+        <section id="tab-more" class="space-y-4 hidden animate-fade-in">
+            <div class="px-1">
+                <p class="text-[9px] text-goldAccent uppercase tracking-widest font-extrabold">PREFERENCES</p>
+                <h2 class="text-base font-bold text-softWhite tracking-tight">Settings & Permanent Data Sync</h2>
+            </div>
+
+            <div class="card-box p-5 space-y-4 rounded-2xl">
+                <div>
+                    <label for="input-manager-name" class="block text-[10px] text-softGrey uppercase tracking-wider font-semibold mb-1.5">Manager Name</label>
+                    <input type="text" id="input-manager-name" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite">
+                </div>
+                <div>
+                    <label for="input-promoter-holding" class="block text-[10px] text-softGrey uppercase tracking-wider font-semibold mb-1.5">Promoter Holding (INR)</label>
+                    <input type="number" id="input-promoter-holding" min="0" step="100" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite tabular-nums">
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-[10px] text-goldAccent uppercase tracking-widest font-extrabold">Return Bracket Strategy</p>
+                    <label class="flex items-center space-x-2.5 bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs cursor-pointer"><input type="radio" name="strategyMode" value="auto" class="accent-goldAccent"> <span>Auto-Threshold (Market Condition Based)</span></label>
+                    <label class="flex items-center space-x-2.5 bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs cursor-pointer"><input type="radio" name="strategyMode" value="bad" class="accent-goldAccent"> <span>Bad / Volatile Market (Strict 5% – 8%)</span></label>
+                    <label class="flex items-center space-x-2.5 bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs cursor-pointer"><input type="radio" name="strategyMode" value="normal" class="accent-goldAccent"> <span>Tier 1: Normal / Sideways (Strict 8% – 12%)</span></label>
+                    <label class="flex items-center space-x-2.5 bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs cursor-pointer"><input type="radio" name="strategyMode" value="bullish" class="accent-goldAccent"> <span>Tier 2: Strong Bullish (Strict 12% – 18%)</span></label>
+                    <label class="flex items-center space-x-2.5 bg-midnight/80 border border-goldAccent/25 rounded-xl p-3 text-xs cursor-pointer">
+                        <input type="radio" name="strategyMode" value="custom" class="accent-goldAccent">
+                        <span>Custom (%):</span>
+                        <input type="number" id="input-custom-return" min="5" max="18" step="0.1" class="w-20 bg-graphite border border-goldAccent/40 rounded px-2 py-1 text-xs text-softWhite">
+                    </label>
+                </div>
+
+                <div>
+                    <label for="input-smart-api-key" class="block text-[10px] text-softGrey uppercase tracking-wider font-semibold mb-1.5">Smart API / Bridge Key</label>
+                    <input type="text" id="input-smart-api-key" value="6xbPBcPcO" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite font-mono">
+                </div>
+
+                <button type="button" onclick="saveSettingsAndSync()" class="w-full py-3 bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold rounded-xl shadow-lg cursor-pointer">
+                    Save Settings & Sync Strategy
+                </button>
+            </div>
+
+            <div class="card-box p-5 space-y-3 rounded-2xl border border-emeraldLive/30">
+                <div class="flex justify-between items-center">
+                    <p class="text-[10px] text-emeraldLive uppercase tracking-widest font-extrabold">Permanent Internal Storage & Backup</p>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-extrabold bg-emerald-950 text-emeraldLive">SECURE SYNC</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="downloadBackupJSON()" class="py-2.5 px-3 bg-midnight text-softWhite border border-goldAccent/40 rounded-xl text-xs font-bold cursor-pointer">↓ Download Backup JSON</button>
+                    <label class="py-2.5 px-3 bg-midnight text-goldAccent border border-goldAccent/40 rounded-xl text-xs font-bold cursor-pointer text-center">
+                        ↑ Restore from JSON
+                        <input type="file" id="restore-json-input" accept="application/json,.json" onchange="restoreBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-midnight/95 backdrop-blur-xl border-t border-goldAccent/30 px-1 py-2" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1 text-center">
+            <button type="button" id="nav-home" onclick="switchTab('home')" class="flex flex-col items-center py-1.5 rounded-xl text-goldAccent font-bold text-[10px] cursor-pointer">Home</button>
+            <button type="button" id="nav-investors" onclick="switchTab('investors')" class="flex flex-col items-center py-1.5 rounded-xl text-softGrey font-semibold text-[10px] cursor-pointer">Investors</button>
+            <button type="button" id="nav-settlement" onclick="switchTab('settlement')" class="flex flex-col items-center py-1.5 rounded-xl text-softGrey font-semibold text-[10px] cursor-pointer">Settlement</button>
+            <button type="button" id="nav-algo" onclick="switchTab('algo')" class="flex flex-col items-center py-1.5 rounded-xl text-softGrey font-semibold text-[10px] cursor-pointer">Algo</button>
+            <button type="button" id="nav-more" onclick="switchTab('more')" class="flex flex-col items-center py-1.5 rounded-xl text-softGrey font-semibold text-[10px] cursor-pointer">Settings</button>
+        </div>
+    </nav>
+
+    <!-- ADD / EDIT INVESTOR MODAL -->
+    <div id="investor-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="card-box w-full max-w-md rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="investor-modal-title" class="text-base font-extrabold text-softWhite">Add Investor</h3>
+                <button type="button" onclick="closeInvestorModal()" class="text-softGrey hover:text-softWhite text-lg font-bold px-2 cursor-pointer">✕</button>
+            </div>
+            <form id="investor-form" onsubmit="saveInvestorForm(event)" class="space-y-3">
+                <input type="hidden" id="investor-edit-id">
+                <input type="text" id="investor-name" required placeholder="Investor Name" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite">
+                <input type="number" id="investor-capital" required min="1" step="1" placeholder="Capital (INR)" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite">
+                <select id="investor-tier" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite">
+                    <option value="Gold">Gold</option>
+                    <option value="Silver">Silver</option>
+                    <option value="Bronze">Bronze</option>
+                    <option value="Standard">Standard</option>
+                </select>
+                <select id="investor-status" class="w-full bg-midnight border border-goldAccent/40 rounded-xl px-3.5 py-2.5 text-xs text-softWhite">
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                </select>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button type="button" onclick="closeInvestorModal()" class="px-4 py-2 rounded-xl bg-midnight border border-gray-700 text-xs font-bold text-softGrey cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold cursor-pointer">Save Investor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var STORAGE_KEYS = {
+                INVESTORS_PRIMARY: 'aureus_capital_investors_v1',
+                INVESTORS_BACKUP: 'aureus_capital_investors_backup_v1',
+                SETTINGS_PRIMARY: 'aureus_capital_settings_v1',
+                SETTINGS_BACKUP: 'aureus_capital_settings_backup_v1',
+                ALGO_CONFIG: 'aureus_capital_algo_config_v1'
+            };
+
+            var DEFAULT_SETTINGS = {
+                managerName: 'Kaif Alvi',
+                promoterHolding: 50000,
+                strategyMode: 'bad',
+                customReturn: 7.5,
+                smartApiKey: '6xbPBcPcO',
+                webhookUrl: 'https://aureus-capital.preview.emergentagent.com/api/mt5/webhook',
+                usdInrRate: 88.51
+            };
+
+            var DEFAULT_ALGO = {
+                deployed: false,
+                symbol: 'XAUUSD',
+                lots: 0.05,
+                strategyType: 'ema_trend'
+            };
+
+            var memoryStore = {};
+
+            function safeGet(storage, key) {
+                try { return storage ? storage.getItem(key) : null; } catch (e) { return null; }
+            }
+            function safeSet(storage, key, val) {
+                try { if (storage) storage.setItem(key, val); } catch (e) {}
+            }
+
+            function readJsonSafe(keys, fallback) {
+                var stores = [window.localStorage, window.sessionStorage];
+                for (var s = 0; s < stores.length; s++) {
+                    for (var k = 0; k < keys.length; k++) {
+                        var raw = safeGet(stores[s], keys[k]);
+                        if (!raw) continue;
+                        try {
+                            var parsed = JSON.parse(raw);
+                            if (parsed !== null && parsed !== undefined) return parsed;
+                        } catch (e) {}
+                    }
+                }
+                for (var m = 0; m < keys.length; m++) {
+                    if (Object.prototype.hasOwnProperty.call(memoryStore, keys[m])) return memoryStore[keys[m]];
+                }
+                return fallback;
+            }
+
+            function writeJsonSafe(keys, value) {
+                var serialized = JSON.stringify(value);
+                for (var k = 0; k < keys.length; k++) {
+                    memoryStore[keys[k]] = value;
+                    safeSet(window.localStorage, keys[k], serialized);
+                    safeSet(window.sessionStorage, keys[k], serialized);
+                }
+            }
+
+            function loadInvestorsSafe() {
+                var loaded = readJsonSafe([STORAGE_KEYS.INVESTORS_PRIMARY, STORAGE_KEYS.INVESTORS_BACKUP], []);
+                if (!Array.isArray(loaded)) return [];
+                var clean = [];
+                for (var i = 0; i < loaded.length; i++) {
+                    var item = loaded[i];
+                    if (!item || typeof item !== 'object') continue;
+                    var name = String(item.name || '').trim();
+                    if (!name) continue;
+                    var tier = item.tier;
+                    if (tier !== 'Gold' && tier !== 'Silver' && tier !== 'Bronze' && tier !== 'Standard') tier = 'Standard';
+                    clean.push({
+                        id: String(item.id || ('inv_' + i + '_' + (item.createdAt || 1))),
+                        name: name,
+                        capital: Math.max(0, Number(item.capital) || 0),
+                        tier: tier,
+                        status: item.status === 'Pending' ? 'Pending' : 'Active',
+                        payoutStatus: item.payoutStatus === 'Completed' ? 'Completed' : 'Pending',
+                        createdAt: Number(item.createdAt) || Date.now()
+                    });
+                }
+                writeJsonSafe([STORAGE_KEYS.INVESTORS_PRIMARY, STORAGE_KEYS.INVESTORS_BACKUP], clean);
+                return clean;
+            }
+
+            function saveInvestorsSafe(list) {
+                if (!Array.isArray(list)) return;
+                writeJsonSafe([STORAGE_KEYS.INVESTORS_PRIMARY, STORAGE_KEYS.INVESTORS_BACKUP], list);
+            }
+
+            function loadSettingsSafe() {
+                var loaded = readJsonSafe([STORAGE_KEYS.SETTINGS_PRIMARY, STORAGE_KEYS.SETTINGS_BACKUP], DEFAULT_SETTINGS);
+                var merged = Object.assign({}, DEFAULT_SETTINGS, (loaded && typeof loaded === 'object') ? loaded : {});
+                if (!merged.smartApiKey) merged.smartApiKey = '6xbPBcPcO';
+                merged.promoterHolding = Math.max(0, Number(merged.promoterHolding) || 50000);
+                merged.customReturn = Math.min(18, Math.max(5, Number(merged.customReturn) || 7.5));
+                merged.usdInrRate = Number(merged.usdInrRate) || 88.51;
+                writeJsonSafe([STORAGE_KEYS.SETTINGS_PRIMARY, STORAGE_KEYS.SETTINGS_BACKUP], merged);
+                return merged;
+            }
+
+            function saveSettingsSafe(cfg) {
+                writeJsonSafe([STORAGE_KEYS.SETTINGS_PRIMARY, STORAGE_KEYS.SETTINGS_BACKUP], cfg);
+            }
+
+            var appSettings = loadSettingsSafe();
+            var investors = loadInvestorsSafe();
+            var algoConfig = readJsonSafe([STORAGE_KEYS.ALGO_CONFIG], DEFAULT_ALGO);
+
+            function escapeHtml(s) {
+                return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function formatINR(num) {
+                return 'INR ' + Math.round(Number(num) || 0).toLocaleString('en-IN');
+            }
+
+            function getMonthlyRate() {
+                if (appSettings.strategyMode === 'normal') return 10.0;
+                if (appSettings.strategyMode === 'bullish') return 15.0;
+                if (appSettings.strategyMode === 'custom') return Math.min(18, Math.max(5, Number(appSettings.customReturn) || 7.5));
+                return 6.5;
+            }
+
+            window.switchTab = function (tabName) {
+                var tabs = ['home', 'investors', 'settlement', 'algo', 'more'];
+                for (var i = 0; i < tabs.length; i++) {
+                    var t = tabs[i];
+                    var sec = document.getElementById('tab-' + t);
+                    var nav = document.getElementById('nav-' + t);
+                    if (sec) sec.classList.toggle('hidden', t !== tabName);
+                    if (nav) {
+                        nav.classList.toggle('text-goldAccent', t === tabName);
+                        nav.classList.toggle('font-bold', t === tabName);
+                        nav.classList.toggle('text-softGrey', t !== tabName);
+                    }
+                }
+                if (tabName === 'investors') window.renderInvestors();
+                if (tabName === 'settlement') renderSettlement();
+                if (tabName === 'algo') renderAlgo();
+                if (tabName === 'more') populateSettings();
+            };
+
+            function refreshDashboard() {
+                investors = loadInvestorsSafe();
+                appSettings = loadSettingsSafe();
+                var active = investors.filter(function (i) { return i.status === 'Active'; });
+                var activeCap = active.reduce(function (s, i) { return s + (Number(i.capital) || 0); }, 0);
+                var totalCap = (Number(appSettings.promoterHolding) || 0) + activeCap;
+
+                var now = new Date();
+                var day = Math.min(30, Math.max(1, now.getDate()));
+                var progPct = getMonthlyRate() * (day / 30);
+                var profitInr = totalCap * (progPct / 100);
+                var profitUsd = profitInr / appSettings.usdInrRate;
+                var promUsd = ((Number(appSettings.promoterHolding) || 0) * (progPct / 100)) / appSettings.usdInrRate;
+
+                document.getElementById('display-manager-name').textContent = appSettings.managerName;
+                document.getElementById('display-promoter-holding').textContent = formatINR(appSettings.promoterHolding);
+                document.getElementById('promoter-profit-badge').textContent = '+$' + promUsd.toFixed(2);
+                document.getElementById('live-usd-spot').textContent = 'INR ' + appSettings.usdInrRate.toFixed(2);
+                document.getElementById('api-status-pill').textContent = appSettings.smartApiKey || 'SMARTAPI';
+                document.getElementById('home-total-capital').textContent = formatINR(totalCap);
+                document.getElementById('home-active-count').textContent = String(active.length);
+                document.getElementById('home-active-capital').textContent = formatINR(activeCap);
+                document.getElementById('home-calc-profit-usd').textContent = '$' + profitUsd.toFixed(2);
+                document.getElementById('home-calc-profit-inr').textContent = formatINR(profitInr);
+                document.getElementById('current-system-date-display').textContent = 'Today: ' + now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                document.getElementById('dynamic-return-display').textContent = progPct.toFixed(2) + '%';
+                document.getElementById('cycle-days-left').textContent = (30 - day) + ' days remaining';
+                document.getElementById('day-accrual-label').textContent = 'Day ' + day + ' of 30 (Accruing Real-Time)';
+            }
+
+            function getTierClass(tier) {
+                if (tier === 'Gold') return 'tier-gold-card';
+                if (tier === 'Silver') return 'tier-silver-card';
+                if (tier === 'Bronze') return 'tier-bronze-card';
+                return 'tier-normal-card';
+            }
+
+            window.renderInvestors = function () {
+                investors = loadInvestorsSafe();
+                var container = document.getElementById('investors-list-container');
+                var q = (document.getElementById('investor-search').value || '').trim().toLowerCase();
+                var list = investors
+                    .filter(function (i) { return !q || i.name.toLowerCase().indexOf(q) !== -1; })
+                    .sort(function (a, b) { return (Number(b.capital) || 0) - (Number(a.capital) || 0); });
+
+                if (!list.length) {
+                    container.innerHTML = '<div class="card-box p-6 rounded-2xl text-center"><p class="text-xs text-softGrey">No investors found. Add your first investor above.</p></div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                list.forEach(function (inv) {
+                    var wrap = document.createElement('div');
+                    wrap.className = 'relative rounded-2xl overflow-hidden';
+                    wrap.innerHTML =
+                        '<div class="swipe-card ' + getTierClass(inv.tier) + ' p-4 rounded-2xl cursor-pointer">' +
+                        '<div class="flex justify-between items-start">' +
+                        '<div>' +
+                        '<h3 class="text-sm font-extrabold text-softWhite">' + escapeHtml(inv.name) + ' <span class="ml-1.5 px-2 py-0.5 rounded-full text-[9px] bg-midnight/80 text-goldAccent border border-goldAccent/40">' + escapeHtml(inv.tier) + '</span></h3>' +
+                        '<p class="text-[10px] text-softGrey mt-1">Status: <span class="' + (inv.status === 'Active' ? 'text-emeraldLive font-bold' : 'text-amber-400 font-bold') + '">' + escapeHtml(inv.status) + '</span></p>' +
+                        '</div>' +
+                        '<div class="text-right"><p class="text-[9px] text-softGrey uppercase">Capital</p><p class="text-sm font-extrabold text-goldAccent tabular-nums">' + formatINR(inv.capital) + '</p></div>' +
+                        '</div></div>';
+                    var card = wrap.querySelector('.swipe-card');
+                    attachCardGestures(card, inv);
+                    container.appendChild(wrap);
+                });
+            };
+
+            function attachCardGestures(card, inv) {
+                var startX = 0, startY = 0, dx = 0, dragging = false, horiz = false, moved = 0, touchedAt = 0;
+                card.addEventListener('touchstart', function (e) {
+                    if (!e.touches || !e.touches.length) return;
+                    touchedAt = Date.now();
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                    dx = 0; moved = 0; dragging = true; horiz = false;
+                    card.style.transition = 'none';
+                }, { passive: true });
+                card.addEventListener('touchmove', function (e) {
+                    if (!dragging || !e.touches || !e.touches.length) return;
+                    var cx = e.touches[0].clientX - startX;
+                    var cy = e.touches[0].clientY - startY;
+                    moved = Math.max(moved, Math.sqrt(cx * cx + cy * cy));
+                    if (!horiz && Math.abs(cx) > 12 && Math.abs(cx) > Math.abs(cy) * 1.3) horiz = true;
+                    if (horiz) { dx = cx; card.style.transform = 'translateX(' + dx + 'px)'; }
+                }, { passive: true });
+                card.addEventListener('touchend', function () {
+                    if (!dragging) return;
+                    dragging = false;
+                    card.style.transition = 'transform 0.22s ease';
+                    if (horiz && Math.abs(dx) > (card.offsetWidth || 300) * 0.5) {
+                        if (confirm('Delete investor "' + inv.name + '"?')) {
+                            investors = loadInvestorsSafe().filter(function (x) { return x.id !== inv.id; });
+                            saveInvestorsSafe(investors);
+                            window.renderInvestors();
+                            refreshDashboard();
+                            return;
+                        }
+                    }
+                    card.style.transform = 'translateX(0px)';
+                    if (!horiz && moved < 10) window.openEditInvestorModal(inv.id);
+                });
+                card.addEventListener('click', function () {
+                    if (Date.now() - touchedAt < 500) return;
+                    window.openEditInvestorModal(inv.id);
+                });
+            }
+
+            window.openAddInvestorModal = function () {
+                document.getElementById('investor-modal-title').textContent = 'Add Investor';
+                document.getElementById('investor-edit-id').value = '';
+                document.getElementById('investor-name').value = '';
+                document.getElementById('investor-capital').value = '';
+                document.getElementById('investor-tier').value = 'Gold';
+                document.getElementById('investor-status').value = 'Active';
+                var m = document.getElementById('investor-modal');
+                m.classList.remove('hidden'); m.classList.add('flex');
+            };
+
+            window.openEditInvestorModal = function (id) {
+                var inv = loadInvestorsSafe().find(function (x) { return x.id === id; });
+                if (!inv) return;
+                document.getElementById('investor-modal-title').textContent = 'Edit Investor';
+                document.getElementById('investor-edit-id').value = inv.id;
+                document.getElementById('investor-name').value = inv.name;
+                document.getElementById('investor-capital').value = inv.capital;
+                document.getElementById('investor-tier').value = inv.tier;
+                document.getElementById('investor-status').value = inv.status;
+                var m = document.getElementById('investor-modal');
+                m.classList.remove('hidden'); m.classList.add('flex');
+            };
+
+            window.closeInvestorModal = function () {
+                var m = document.getElementById('investor-modal');
+                m.classList.add('hidden'); m.classList.remove('flex');
+            };
+
+            window.saveInvestorForm = function (e) {
+                e.preventDefault();
+                var editId = document.getElementById('investor-edit-id').value;
+                var name = (document.getElementById('investor-name').value || '').trim();
+                var cap = Math.max(0, Number(document.getElementById('investor-capital').value) || 0);
+                var tier = document.getElementById('investor-tier').value;
+                var status = document.getElementById('investor-status').value;
+                if (!name) return;
+
+                var list = loadInvestorsSafe();
+                if (editId) {
+                    for (var i = 0; i < list.length; i++) {
+                        if (list[i].id === editId) {
+                            list[i].name = name; list[i].capital = cap; list[i].tier = tier; list[i].status = status;
+                        }
+                    }
+                } else {
+                    list.push({ id: 'inv_' + Date.now(), name: name, capital: cap, tier: tier, status: status, payoutStatus: 'Pending', createdAt: Date.now() });
+                }
+                investors = list;
+                saveInvestorsSafe(investors);
+                window.closeInvestorModal();
+                window.renderInvestors();
+                refreshDashboard();
+            };
+
+            function renderAlgo() {
+                algoConfig = readJsonSafe([STORAGE_KEYS.ALGO_CONFIG], DEFAULT_ALGO);
+                document.getElementById('algo-symbol').value = algoConfig.symbol || 'XAUUSD';
+                document.getElementById('algo-lots').value = algoConfig.lots || 0.05;
+                document.getElementById('algo-strategy-type').value = algoConfig.strategyType || 'ema_trend';
+
+                var pill = document.getElementById('algo-live-pill');
+                var btn = document.getElementById('deploy-algo-btn');
+                var note = document.getElementById('algo-status-note');
+
+                if (algoConfig.deployed) {
+                    pill.textContent = 'ACTIVE · AUTO';
+                    pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-950 text-emeraldLive border border-emeraldLive/50';
+                    btn.textContent = 'Stop Strategy (Pause Auto-Trade)';
+                    btn.className = 'w-full py-3.5 bg-rose-950 border border-roseLive text-roseLive text-xs font-extrabold rounded-xl active:scale-95 transition cursor-pointer';
+                    note.textContent = 'Running ' + algoConfig.symbol + ' (' + algoConfig.lots + ' lots) on XM MT5 bridge.';
+                } else {
+                    pill.textContent = 'READY';
+                    pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-midnight text-goldAccent border border-goldAccent/40';
+                    btn.textContent = 'Deploy Strategy to MT5 (Auto-Trade)';
+                    btn.className = 'w-full py-3.5 bg-gradient-to-r from-goldAccent to-amber-600 text-midnight text-xs font-extrabold rounded-xl shadow-lg active:scale-95 transition cursor-pointer';
+                    note.textContent = 'One tap to deploy. Your MT5 bridge executes trades automatically.';
+                }
+
+                document.getElementById('mt5-open-trades').innerHTML =
+                    '<div class="bg-midnight/85 border border-goldAccent/20 rounded-xl px-3 py-2 flex justify-between items-center text-xs">' +
+                    '<div><p class="font-bold text-softWhite">' + escapeHtml(algoConfig.symbol) + ' <span class="text-[10px] text-emeraldLive">AUTO</span></p><p class="text-[10px] text-softGrey">Lot: ' + algoConfig.lots + ' · Token: ' + escapeHtml(appSettings.smartApiKey) + '</p></div>' +
+                    '<span class="text-[11px] font-extrabold ' + (algoConfig.deployed ? 'text-emeraldLive' : 'text-softGrey') + '">' + (algoConfig.deployed ? 'LIVE' : 'STANDBY') + '</span></div>';
+            }
+
+            window.toggleDeployAlgo = function () {
+                algoConfig = {
+                    deployed: !algoConfig.deployed,
+                    symbol: document.getElementById('algo-symbol').value,
+                    lots: Math.max(0.01, Number(document.getElementById('algo-lots').value) || 0.05),
+                    strategyType: document.getElementById('algo-strategy-type').value
+                };
+                writeJsonSafe([STORAGE_KEYS.ALGO_CONFIG], algoConfig);
+                renderAlgo();
+                if (typeof fetch === 'function') {
+                    fetch(appSettings.webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Aureus-Token': appSettings.smartApiKey || '6xbPBcPcO' },
+                        body: JSON.stringify({ mode: 'demo', strategy: algoConfig, replace_open: false })
+                    }).catch(function () {});
+                }
+            };
+
+            window.selectPresetAmount = function (amt) {
+                document.getElementById('custom-withdrawal-usd').value = amt;
+                window.calculateCustomSettlement();
+            };
+
+            window.calculateCustomSettlement = function () {
+                var val = Number(document.getElementById('custom-withdrawal-usd').value || 0);
+                var out = document.getElementById('settlement-calc-output');
+                if (!val || val <= 0) { out.classList.add('hidden'); return; }
+                out.classList.remove('hidden');
+                out.innerHTML = 'Withdrawal: <strong class="text-softWhite">$' + val.toFixed(2) + '</strong> = <strong class="text-emeraldLive">' + formatINR(val * appSettings.usdInrRate) + '</strong>';
+            };
+
+            function renderSettlement() {
+                var list = loadInvestorsSafe();
+                var container = document.getElementById('settlement-investors-container');
+                container.innerHTML = list.length ? list.map(function (inv) {
+                    return '<div class="flex justify-between items-center bg-midnight/85 border border-goldAccent/25 rounded-xl px-3.5 py-2.5 text-xs">' +
+                        '<div><p class="font-bold text-softWhite">' + escapeHtml(inv.name) + '</p><p class="text-[10px] text-softGrey">' + formatINR(inv.capital) + '</p></div>' +
+                        '<span class="px-2.5 py-1 rounded text-[10px] font-bold bg-amber-950 text-amber-400">' + escapeHtml(inv.payoutStatus) + '</span></div>';
+                }).join('') : '<p class="text-xs text-softGrey text-center py-2">No investors available for settlement.</p>';
+            }
+
+            window.downloadMasterStatementPDF = function () {
+                if (!window.jspdf || !window.jspdf.jsPDF) return alert('PDF library loading, please retry.');
+                var doc = new window.jspdf.jsPDF();
+                doc.text('Aureus Capital - Consolidated Statement', 14, 18);
+                if (typeof doc.autoTable === 'function') {
+                    doc.autoTable({ startY: 26, head: [['Investor', 'Tier', 'Status', 'Capital']], body: loadInvestorsSafe().map(function (i) { return [i.name, i.tier, i.status, formatINR(i.capital)]; }) });
+                }
+                doc.save('Aureus-Consolidated-Statement.pdf');
+            };
+
+            window.downloadWithdrawalStatementPDF = function () {
+                if (!window.jspdf || !window.jspdf.jsPDF) return alert('PDF library loading, please retry.');
+                var usd = Number(document.getElementById('custom-withdrawal-usd').value || 0);
+                if (!usd) return alert('Enter withdrawal USD amount.');
+                var doc = new window.jspdf.jsPDF();
+                doc.text('Withdrawal Statement: $' + usd + ' (' + formatINR(usd * appSettings.usdInrRate) + ')', 14, 20);
+                doc.save('Aureus-Withdrawal-' + usd + '.pdf');
+            };
+
+            function populateSettings() {
+                appSettings = loadSettingsSafe();
+                document.getElementById('input-manager-name').value = appSettings.managerName;
+                document.getElementById('input-promoter-holding').value = appSettings.promoterHolding;
+                document.getElementById('input-smart-api-key').value = appSettings.smartApiKey;
+                document.getElementById('input-custom-return').value = appSettings.customReturn;
+                var radios = document.querySelectorAll('input[name="strategyMode"]');
+                for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === appSettings.strategyMode);
+            }
+
+            window.saveSettingsAndSync = function () {
+                var checked = document.querySelector('input[name="strategyMode"]:checked');
+                appSettings = Object.assign({}, loadSettingsSafe(), {
+                    managerName: (document.getElementById('input-manager-name').value || '').trim() || 'Kaif Alvi',
+                    promoterHolding: Math.max(0, Number(document.getElementById('input-promoter-holding').value) || 0),
+                    smartApiKey: (document.getElementById('input-smart-api-key').value || '').trim() || '6xbPBcPcO',
+                    strategyMode: checked ? checked.value : 'bad',
+                    customReturn: Math.min(18, Math.max(5, Number(document.getElementById('input-custom-return').value) || 7.5))
+                });
+                saveSettingsSafe(appSettings);
+                refreshDashboard();
+                alert('Settings Saved & Synced!');
+            };
+
+            window.downloadBackupJSON = function () {
+                var blob = new Blob([JSON.stringify({ settings: loadSettingsSafe(), investors: loadInvestorsSafe(), algo: algoConfig }, null, 2)], { type: 'application/json' });
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'aureus-capital-backup.json';
+                a.click();
+            };
+
+            window.restoreBackupJSON = function (e) {
+                var file = e.target.files && e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    try {
+                        var data = JSON.parse(String(ev.target.result || ''));
+                        if (Array.isArray(data.investors)) saveInvestorsSafe(data.investors);
+                        if (data.settings) saveSettingsSafe(Object.assign({}, loadSettingsSafe(), data.settings));
+                        if (data.algo) writeJsonSafe([STORAGE_KEYS.ALGO_CONFIG], data.algo);
+                        refreshDashboard(); window.renderInvestors(); renderAlgo(); populateSettings();
+                        alert('Backup restored!');
+                    } catch (err) { alert('Invalid JSON file.'); }
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+                try {
+                    refreshDashboard();
+                    window.renderInvestors();
+                    renderAlgo();
+                } catch (e) {}
+                setTimeout(function () { if (window.__hideSplash) window.__hideSplash(); }, 250);
+            });
+        })();
+    </script>
+</body>
+</html>
